@@ -4,14 +4,14 @@
 import { useEffect, useRef } from 'react';
 
 const segmentColors = [
-    "#A050BE", // primary
-    "#222222", // background
-    "#7DF9FF", // accent
-    "#222222",
-    "#A050BE",
-    "#222222",
-    "#7DF9FF",
-    "#222222",
+    "#D8B4FE", // primary
+    "#111111", // background
+    "#A78BFA", // accent
+    "#111111",
+    "#D8B4FE",
+    "#111111",
+    "#A78BFA",
+    "#111111",
 ];
 
 export function LandingRoulette() {
@@ -42,8 +42,9 @@ export function LandingRoulette() {
     const drawRoulette = (rot: number) => {
         const ctx = canvas.getContext('2d');
         if (!ctx) return;
+        
         const center = (canvas.width / dpr) / 2;
-        const radius = center * 0.95;
+        const radius = center * 0.98;
 
         ctx.clearRect(0, 0, canvas.width, canvas.height);
         ctx.save();
@@ -66,9 +67,9 @@ export function LandingRoulette() {
         // Center circle
         ctx.save();
         ctx.translate(center, center);
-        ctx.fillStyle = '#222222';
+        ctx.fillStyle = '#111111';
         ctx.beginPath();
-        ctx.arc(0, 0, radius * 0.15, 0, 2 * Math.PI);
+        ctx.arc(0, 0, radius * 0.1, 0, 2 * Math.PI);
         ctx.fill();
         ctx.restore();
     }
@@ -83,11 +84,16 @@ export function LandingRoulette() {
 
     animate();
 
-    window.addEventListener('resize', setCanvasDimensions);
+    const handleResize = () => {
+        setCanvasDimensions();
+        drawRoulette(rotation.current);
+    };
+
+    window.addEventListener('resize', handleResize);
 
     return () => {
       cancelAnimationFrame(animationFrameId);
-      window.removeEventListener('resize', setCanvasDimensions);
+      window.removeEventListener('resize', handleResize);
     };
   }, []);
 

@@ -62,7 +62,7 @@ function InstagramIcon(props: React.SVGProps<SVGSVGElement>) {
 
 export function Footer() {
     return (
-        <footer className="w-full bg-secondary/30 text-muted-foreground">
+        <footer className="w-full bg-secondary/20 text-muted-foreground border-t">
             <div className="container mx-auto grid grid-cols-1 md:grid-cols-4 gap-8 px-4 py-12 md:px-6">
                 <div className="flex flex-col gap-4">
                     <Link href="/" className="flex items-center space-x-2">
@@ -70,7 +70,7 @@ export function Footer() {
                         <span className="font-bold text-lg text-foreground">SpinLive</span>
                     </Link>
                     <p className="text-sm">
-                        La plataforma definitiva para conectar con tus modelos de IA favoritas.
+                        La plataforma definitiva para conectar con tus modelos favoritas.
                     </p>
                     <div className="flex space-x-4">
                         <Link href="#" className="text-muted-foreground hover:text-primary"><TwitterIcon className="h-5 w-5"/></Link>
