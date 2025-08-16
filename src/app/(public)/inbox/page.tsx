@@ -14,8 +14,8 @@ export default function InboxPage() {
   return (
     <div className="container mx-auto px-4 py-8 md:py-12 animate-in fade-in slide-in-from-bottom-4 duration-500">
       <div className="mb-8">
-        <h1 className="text-4xl font-bold tracking-tighter">Your Rewards Inbox</h1>
-        <p className="mt-2 text-muted-foreground">All the exclusive content you've won is right here.</p>
+        <h1 className="text-4xl font-bold tracking-tighter">Tu Bandeja de Recompensas</h1>
+        <p className="mt-2 text-muted-foreground">Todo el contenido exclusivo que has ganado está aquí.</p>
       </div>
       {rewards.length > 0 ? (
         <div className="space-y-6">
@@ -31,7 +31,7 @@ export default function InboxPage() {
         </div>
       ) : (
         <div className="flex h-64 items-center justify-center rounded-lg border-2 border-dashed border-border">
-          <p className="text-muted-foreground">Your inbox is empty. Spin to win rewards!</p>
+          <p className="text-muted-foreground">Tu bandeja de entrada está vacía. ¡Gira para ganar recompensas!</p>
         </div>
       )}
     </div>

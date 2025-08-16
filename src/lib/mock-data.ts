@@ -6,7 +6,7 @@ export const mockModels: Model[] = [
     ownerUserId: 'user1',
     displayName: 'Luna',
     avatarURL: 'https://placehold.co/128x128.png',
-    bio: 'Your dreamy AI companion. Spin to win my secrets!',
+    bio: 'Tu compañera de IA soñadora. ¡Gira para ganar mis secretos!',
     status: 'online',
     spinCost: 100,
   },
@@ -15,7 +15,7 @@ export const mockModels: Model[] = [
     ownerUserId: 'user2',
     displayName: 'Stella',
     avatarURL: 'https://placehold.co/128x128.png',
-    bio: 'Cosmic energy, virtual affection. Take a chance with me.',
+    bio: 'Energía cósmica, afecto virtual. Arriésgate conmigo.',
     status: 'online',
     spinCost: 150,
   },
@@ -24,7 +24,7 @@ export const mockModels: Model[] = [
     ownerUserId: 'user3',
     displayName: 'Aurora',
     avatarURL: 'https://placehold.co/128x128.png',
-    bio: 'Digital heart, analog soul. Spin my wheel of wonders.',
+    bio: 'Corazón digital, alma analógica. Gira mi rueda de maravillas.',
     status: 'offline',
     spinCost: 120,
   },
@@ -33,26 +33,26 @@ export const mockModels: Model[] = [
     ownerUserId: 'user4',
     displayName: 'Nova',
     avatarURL: 'https://placehold.co/128x128.png',
-    bio: 'Supernova of surprises. Every spin is a new adventure.',
+    bio: 'Supernova de sorpresas. Cada giro es una nueva aventura.',
     status: 'online',
     spinCost: 200,
   },
 ];
 
 export const mockPrizes: Prize[] = [
-  { id: '1', type: 'text', title: 'Flirty Message', description: 'A sweet and flirty text message.', probability: 0.4, tokensPayout: 10 },
-  { id: '2', type: 'image', title: 'Exclusive Selfie', description: 'A never-before-seen selfie.', mediaRef: 'https://placehold.co/600x800.png', probability: 0.25 },
-  { id: '3', type: 'audio', title: 'Voice Note', description: 'A personal voice message just for you.', mediaRef: 'audio/1.mp3', probability: 0.15 },
-  { id: '4', type: 'video', title: 'Short Video Clip', description: 'A cute 10-second video.', mediaRef: 'video/1.mp4', probability: 0.1 },
-  { id: '5', type: 'pack', title: 'Photo Pack', description: 'A pack of 3 exclusive photos.', mediaRef: 'pack/1', probability: 0.05 },
-  { id: '6', type: 'text', title: 'Big Win!', description: 'You won a big token prize!', probability: 0.05, tokensPayout: 500 },
+  { id: '1', type: 'text', title: 'Mensaje Coqueto', description: 'Un mensaje de texto dulce y coqueto.', probability: 0.4, tokensPayout: 10 },
+  { id: '2', type: 'image', title: 'Selfie Exclusiva', description: 'Una selfie nunca antes vista.', mediaRef: 'https://placehold.co/600x800.png', probability: 0.25 },
+  { id: '3', type: 'audio', title: 'Nota de Voz', description: 'Un mensaje de voz personal solo para ti.', mediaRef: 'audio/1.mp3', probability: 0.15 },
+  { id: '4', type: 'video', title: 'Clip de Video Corto', description: 'Un lindo video de 10 segundos.', mediaRef: 'video/1.mp4', probability: 0.1 },
+  { id: '5', type: 'pack', title: 'Paquete de Fotos', description: 'Un paquete de 3 fotos exclusivas.', mediaRef: 'pack/1', probability: 0.05 },
+  { id: '6', type: 'text', title: '¡Gran Premio!', description: '¡Ganaste un gran premio de tokens!', probability: 0.05, tokensPayout: 500 },
 ];
 
 export const mockSpins: Spin[] = [
-  { id: 'spin1', userId: 'fan1', userName: 'Alex', userAvatar: 'https://placehold.co/40x40.png', modelId: 'luna', prizeTitle: 'Exclusive Selfie', createdAt: new Date(Date.now() - 1000 * 10) },
-  { id: 'spin2', userId: 'fan2', userName: 'Ben', userAvatar: 'https://placehold.co/40x40.png', modelId: 'luna', prizeTitle: 'Flirty Message', createdAt: new Date(Date.now() - 1000 * 30) },
-  { id: 'spin3', userId: 'fan3', userName: 'Chris', userAvatar: 'https://placehold.co/40x40.png', modelId: 'luna', prizeTitle: 'Voice Note', createdAt: new Date(Date.now() - 1000 * 60 * 2) },
-  { id: 'spin4', userId: 'fan4', userName: 'Dana', userAvatar: 'https://placehold.co/40x40.png', modelId: 'luna', prizeTitle: 'Flirty Message', createdAt: new Date(Date.now() - 1000 * 60 * 5) },
+  { id: 'spin1', userId: 'fan1', userName: 'Alex', userAvatar: 'https://placehold.co/40x40.png', modelId: 'luna', prizeTitle: 'Selfie Exclusiva', createdAt: new Date(Date.now() - 1000 * 10) },
+  { id: 'spin2', userId: 'fan2', userName: 'Ben', userAvatar: 'https://placehold.co/40x40.png', modelId: 'luna', prizeTitle: 'Mensaje Coqueto', createdAt: new Date(Date.now() - 1000 * 30) },
+  { id: 'spin3', userId: 'fan3', userName: 'Chris', userAvatar: 'https://placehold.co/40x40.png', modelId: 'luna', prizeTitle: 'Nota de Voz', createdAt: new Date(Date.now() - 1000 * 60 * 2) },
+  { id: 'spin4', userId: 'fan4', userName: 'Dana', userAvatar: 'https://placehold.co/40x40.png', modelId: 'luna', prizeTitle: 'Mensaje Coqueto', createdAt: new Date(Date.now() - 1000 * 60 * 5) },
 ];
 
 export const mockTokenPackages: TokenPackage[] = [
@@ -66,22 +66,22 @@ export let mockRewards: Reward[] = [
   {
     id: 'reward1',
     model: { displayName: 'Luna', avatarURL: 'https://placehold.co/128x128.png' },
-    prize: mockPrizes[1], // exclusive selfie
+    prize: mockPrizes[1], // selfie exclusiva
     deliveredAt: new Date(Date.now() - 1000 * 60 * 60),
-    message: "Hey you! 😉 Thought you'd like this little surprise. Hope it makes you smile!",
+    message: "¡Hola! 😉 Pensé que te gustaría esta pequeña sorpresa. ¡Espero que te haga sonreír!",
   },
   {
     id: 'reward2',
     model: { displayName: 'Stella', avatarURL: 'https://placehold.co/128x128.png' },
-    prize: mockPrizes[0], // flirty message
+    prize: mockPrizes[0], // mensaje coqueto
     deliveredAt: new Date(Date.now() - 1000 * 60 * 60 * 5),
-    message: "Just for you, sweetheart. Thinking of you... always.",
+    message: "Solo para ti, cariño. Pensando en ti... siempre.",
   },
   {
     id: 'reward3',
     model: { displayName: 'Luna', avatarURL: 'https://placehold.co/128x128.png' },
-    prize: mockPrizes[2], // voice note
+    prize: mockPrizes[2], // nota de voz
     deliveredAt: new Date(Date.now() - 1000 * 60 * 60 * 24),
-    message: "Listen closely... I recorded something special for my lucky winner. 😘",
+    message: "Escucha con atención... Grabé algo especial para mi afortunado ganador. 😘",
   },
 ];

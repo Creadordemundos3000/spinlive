@@ -31,26 +31,26 @@ export function WinDialog({ isOpen, onClose, spinResult, aiMessage, modelName }:
         <DialogHeader>
           <DialogTitle className="flex flex-col items-center justify-center gap-2 text-2xl text-primary">
             <Gift className="h-8 w-8" />
-            Congratulations!
+            ¡Felicidades!
           </DialogTitle>
           <DialogDescription>
-            You won: <span className="font-bold">{spinResult.title}!</span>
+            Ganaste: <span className="font-bold">{spinResult.title}!</span>
           </DialogDescription>
         </DialogHeader>
         <div className="flex flex-col items-center gap-4 py-4">
           <p className="text-muted-foreground">{spinResult.description}</p>
           <blockquote className="w-full rounded-lg border-l-4 border-primary/50 bg-secondary/30 p-4 italic text-primary">
-            <p className="mb-2 text-sm text-left text-muted-foreground">A message from {modelName}:</p>
+            <p className="mb-2 text-sm text-left text-muted-foreground">Un mensaje de {modelName}:</p>
             "{aiMessage || '...'}"
           </blockquote>
         </div>
         <DialogFooter className="sm:justify-center flex-col sm:flex-col sm:space-x-0 gap-2">
             <Button onClick={onClose} size="lg">
-                Spin Again <Sparkles className="ml-2 h-4 w-4" />
+                Girar de Nuevo <Sparkles className="ml-2 h-4 w-4" />
             </Button>
             <Button variant="outline" size="lg" asChild>
                 <Link href="/inbox">
-                    Go to your Inbox <ArrowRight className="ml-2 h-4 w-4" />
+                    Ir a tu Bandeja de Entrada <ArrowRight className="ml-2 h-4 w-4" />
                 </Link>
             </Button>
         </DialogFooter>

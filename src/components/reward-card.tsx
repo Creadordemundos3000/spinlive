@@ -5,6 +5,7 @@ import { Button } from '@/components/ui/button';
 import { Film, FileText, ImageIcon, Mic, Package, PlayCircle } from 'lucide-react';
 import type { Reward, PrizeType } from '@/lib/types';
 import { format } from 'date-fns';
+import { es } from 'date-fns/locale';
 
 interface RewardCardProps {
   reward: Reward;
@@ -54,8 +55,8 @@ export function RewardCard({ reward }: RewardCardProps) {
               <AvatarFallback>{model.displayName.charAt(0)}</AvatarFallback>
             </Avatar>
             <div>
-              <p className="font-semibold">From {model.displayName}</p>
-              <p className="text-sm text-muted-foreground">{format(deliveredAt, "MMMM d, yyyy 'at' h:mm a")}</p>
+              <p className="font-semibold">De {model.displayName}</p>
+              <p className="text-sm text-muted-foreground">{format(deliveredAt, "d 'de' MMMM 'de' yyyy 'a las' h:mm a", { locale: es })}</p>
             </div>
           </div>
           <div className="mt-4 flex-grow">
@@ -66,7 +67,7 @@ export function RewardCard({ reward }: RewardCardProps) {
             </blockquote>
           </div>
           <div className="mt-6">
-            <Button>View Content</Button>
+            <Button>Ver Contenido</Button>
           </div>
         </div>
       </CardContent>

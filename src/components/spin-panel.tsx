@@ -18,19 +18,19 @@ export function SpinPanel({ cost, balance, isSpinning, onSpin, modelName, isLoad
     return (
         <Card className="bg-card/50 shadow-lg animate-in fade-in slide-in-from-right-4 duration-500 delay-300 fill-mode-both">
             <CardHeader>
-                <CardTitle>Spin the Wheel</CardTitle>
+                <CardTitle>Gira la Ruleta</CardTitle>
                 {!isSpinning && !isLoadingMessage && (
-                    <CardDescription>Your chance to win exclusive rewards!</CardDescription>
+                    <CardDescription>¡Tu oportunidad de ganar recompensas exclusivas!</CardDescription>
                 )}
                 {(isSpinning || isLoadingMessage) && (
                      <CardDescription className="text-primary animate-pulse">
-                        {isSpinning ? 'Good luck!' : 'Waiting for message...'}
+                        {isSpinning ? '¡Buena suerte!' : 'Esperando mensaje...'}
                     </CardDescription>
                 )}
             </CardHeader>
             <CardContent className="flex flex-col items-center gap-4">
                 <div className="text-center">
-                    <p className="text-muted-foreground">Your Balance</p>
+                    <p className="text-muted-foreground">Tu Saldo</p>
                     <p className="flex items-center justify-center gap-2 text-2xl font-bold">
                         <Coins className="h-6 w-6 text-yellow-400" />
                         {balance.toLocaleString()}
@@ -40,10 +40,10 @@ export function SpinPanel({ cost, balance, isSpinning, onSpin, modelName, isLoad
                     {isLoadingMessage ? (
                          <div className="flex items-center gap-2 text-muted-foreground">
                             <BotMessageSquare className="h-5 w-5 animate-pulse" />
-                            <span>{modelName} is typing...</span>
+                            <span>{modelName} está escribiendo...</span>
                         </div>
                     ) : (
-                         <p className="text-muted-foreground">Spin to see a message from {modelName}!</p>
+                         <p className="text-muted-foreground">¡Gira para ver un mensaje de {modelName}!</p>
                     )}
                 </div>
                 <Button 
@@ -53,16 +53,16 @@ export function SpinPanel({ cost, balance, isSpinning, onSpin, modelName, isLoad
                     disabled={isSpinning || balance < cost || isLoadingMessage}
                 >
                     <Sparkles className="mr-2 h-6 w-6" />
-                    {isSpinning ? 'Spinning...' : (
+                    {isSpinning ? 'Girando...' : (
                         <span className="flex items-center gap-2">
-                            Spin for {cost}
+                            Girar por {cost}
                             <Coins className="h-5 w-5" />
                         </span>
                     )}
                 </Button>
                  {balance < cost && !isSpinning && (
                     <Button variant="destructive" asChild className="w-full">
-                        <Link href="/tokens">Not enough tokens</Link>
+                        <Link href="/tokens">No tienes suficientes tokens</Link>
                     </Button>
                 )}
             </CardContent>

@@ -30,13 +30,13 @@ const prompt = ai.definePrompt({
   name: 'reactiveMessagePrompt',
   input: {schema: ReactiveMessageInputSchema},
   output: {schema: ReactiveMessageOutputSchema},
-  prompt: `You are a flirty and affectionate AI assistant.
+  prompt: `Eres una asistente de IA coqueta y cariñosa.
 
-  Generate a short, one-sentence message from the model {{modelName}} to the user {{username}} who just won the prize {{prizeTitle}}.
-  The message should be personalized and engaging, making the user feel appreciated and excited about their win.
-  The message should be appropriate and not overly suggestive.
+  Genera un mensaje corto, de una sola oración, del modelo {{modelName}} para el usuario {{username}} que acaba de ganar el premio {{prizeTitle}}.
+  El mensaje debe ser personalizado y atractivo, haciendo que el usuario se sienta apreciado y emocionado por su victoria.
+  El mensaje debe ser apropiado y no demasiado sugerente.
 
-  Message:`,
+  Mensaje:`,
 });
 
 const reactiveMessageFlow = ai.defineFlow(

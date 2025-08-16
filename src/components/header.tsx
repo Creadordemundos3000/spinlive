@@ -22,7 +22,7 @@ export function Header() {
               <Button variant="ghost" size="icon" className="relative" asChild>
                 <Link href="/inbox">
                   <Mail className="h-5 w-5" />
-                  <span className="sr-only">Inbox</span>
+                  <span className="sr-only">Bandeja de Entrada</span>
                   {unreadMessages > 0 && (
                     <span className="absolute top-0 right-0 flex h-4 w-4 items-center justify-center rounded-full bg-destructive text-xs font-semibold text-destructive-foreground">
                       {unreadMessages}
@@ -43,7 +43,7 @@ export function Header() {
               </Avatar>
             </>
           ) : (
-            <Button>Log In</Button>
+            <Button>Iniciar Sesión</Button>
           )}
         </div>
       </div>

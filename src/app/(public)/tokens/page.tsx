@@ -8,9 +8,9 @@ export default function TokensPage() {
   return (
     <div className="container mx-auto px-4 py-8 md:py-12">
       <div className="text-center animate-in fade-in slide-in-from-bottom-4 duration-500">
-        <h1 className="text-4xl font-bold tracking-tighter sm:text-5xl">Get More Tokens</h1>
+        <h1 className="text-4xl font-bold tracking-tighter sm:text-5xl">Obtén Más Tokens</h1>
         <p className="mx-auto mt-4 max-w-xl text-muted-foreground">
-          Purchase token packs to continue spinning and winning exclusive rewards from your favorite models.
+          Compra paquetes de tokens para seguir girando y ganando recompensas exclusivas de tus modelos favoritas.
         </p>
       </div>
 
@@ -37,7 +37,7 @@ export default function TokensPage() {
                 </CardTitle>
                 {pkg.bonusTokens && (
                   <CardDescription className="font-semibold text-green-400">
-                    + {pkg.bonusTokens.toLocaleString()} Bonus!
+                    + {pkg.bonusTokens.toLocaleString()} ¡De Regalo!
                   </CardDescription>
                 )}
               </CardHeader>
@@ -47,7 +47,7 @@ export default function TokensPage() {
               <CardFooter>
                 <Button className="w-full">
                   <PlusCircle className="mr-2 h-4 w-4" />
-                  Purchase
+                  Comprar
                 </Button>
               </CardFooter>
             </Card>

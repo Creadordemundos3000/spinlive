@@ -37,7 +37,7 @@ export function ModelView({ model }: ModelViewProps) {
         setIsLoadingMessage(true);
         // Call the Genkit flow to get a personalized message.
         reactiveMessage({
-            username: "Spin-Winner", // Placeholder username
+            username: "GanadorDelGiro", // Placeholder username
             modelName: model.displayName,
             prizeTitle: spinResult.title,
         }).then(response => {
@@ -60,7 +60,7 @@ export function ModelView({ model }: ModelViewProps) {
 
         }).catch(error => {
             console.error("Failed to get reactive message:", error);
-            const fallbackMessage = "Congratulations! You won!";
+            const fallbackMessage = "¡Felicidades! ¡Has ganado!";
             setAiMessage(fallbackMessage); // Show a fallback message on error
             setIsLoadingMessage(false);
             setIsWinDialogOpen(true);
@@ -106,7 +106,7 @@ export function ModelView({ model }: ModelViewProps) {
         const newWinner: Spin = {
             id: `spin${Date.now()}`,
             userId: 'user-id-placeholder',
-            userName: 'You',
+            userName: 'Tú',
             userAvatar: 'https://placehold.co/40x40.png',
             modelId: model.id,
             prizeTitle: winningPrize.title,
@@ -138,7 +138,7 @@ export function ModelView({ model }: ModelViewProps) {
           <h1 className="mt-4 text-4xl font-bold">{model.displayName}</h1>
            <Badge variant="outline" className="mt-2 capitalize">
               <span className={cn("mr-2 h-2 w-2 rounded-full", model.status === 'online' ? 'bg-green-400 animate-pulse' : 'bg-gray-500')}></span>
-              {model.status}
+              {model.status === 'online' ? 'En Línea' : 'Desconectada'}
           </Badge>
           <p className="mt-2 max-w-2xl text-center text-muted-foreground">{model.bio}</p>
         </div>

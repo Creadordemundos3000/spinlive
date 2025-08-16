@@ -37,7 +37,7 @@ export function ModelCard({ model }: ModelCardProps) {
             <h3 className="text-xl font-bold">{model.displayName}</h3>
              <Badge variant="outline" className="capitalize">
                 <span className={cn("mr-2 h-2 w-2 rounded-full", model.status === 'online' ? 'bg-green-400 animate-pulse' : 'bg-gray-500')}></span>
-                {model.status}
+                {model.status === 'online' ? 'En Línea' : 'Desconectada'}
             </Badge>
           </div>
           <p className="mt-2 text-sm text-muted-foreground">{model.bio}</p>
@@ -45,7 +45,7 @@ export function ModelCard({ model }: ModelCardProps) {
         <CardFooter>
           <Button className="w-full bg-accent text-accent-foreground hover:bg-accent/90">
             <Sparkles className="mr-2 h-4 w-4" />
-            Spin for
+            Girar por
             <Coins className="mx-2 h-4 w-4" />
             {model.spinCost}
           </Button>
