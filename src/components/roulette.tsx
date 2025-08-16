@@ -10,14 +10,21 @@ interface RouletteProps {
   spinResult: Prize | null;
 }
 
+// Casino-style colors
 const segmentColors = [
-    "hsl(var(--primary))",
-    "hsl(var(--accent))",
-    "#3F3F46", // neutral-700
-    "#F97316", // orange-500
-    "#22C55E", // green-500
-    "#EC4899", // pink-500
+    "#D4AF37", // Gold for the big prize!
+    "#C81D25", // Deep Red
+    "#212121", // Near Black
+    "#C81D25",
+    "#212121",
+    "#C81D25",
 ];
+const prizeTextColor = "#FFFFFF";
+const woodColorDark = "#5C3D2E";
+const woodColorLight = "#8D6E63";
+const metalColorDark = "#BDBDBD";
+const metalColorLight = "#F5F5F5";
+
 
 export function Roulette({ prizes, isSpinning, spinResult }: RouletteProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -38,56 +45,94 @@ export function Roulette({ prizes, isSpinning, spinResult }: RouletteProps) {
     const arcSize = (2 * Math.PI) / numPrizes;
     const center = canvas.width / 2;
     const radius = center * 0.9;
-    const textRadius = radius * 0.7;
-    const insideRadius = radius * 0.15;
-
+    
     ctx.clearRect(0, 0, canvas.width, canvas.height);
-    ctx.font = `bold ${radius * 0.07}px "Space Grotesk", sans-serif`;
 
+    // 1. Draw Outer Wood Border
+    const woodGradient = ctx.createRadialGradient(center, center, radius * 0.9, center, center, radius);
+    woodGradient.addColorStop(0, woodColorLight);
+    woodGradient.addColorStop(1, woodColorDark);
+    ctx.fillStyle = woodGradient;
+    ctx.beginPath();
+    ctx.arc(center, center, radius, 0, 2 * Math.PI);
+    ctx.fill();
+
+    // 2. Save context and rotate for drawing segments
     ctx.save();
     ctx.translate(center, center);
     ctx.rotate(rot);
 
+    const textRadius = radius * 0.65;
+    const insideRadius = radius * 0.2;
+
     for (let i = 0; i < numPrizes; i++) {
       const angle = i * arcSize;
        prizeAngles.current[i] = angle;
-      ctx.fillStyle = segmentColors[i % segmentColors.length];
+       // The first prize gets the special 'gold' color
+      ctx.fillStyle = segmentColors[i % segmentColors.length]; 
 
+      // Draw segment
       ctx.beginPath();
-      ctx.arc(0, 0, radius, angle, angle + arcSize, false);
-      ctx.arc(0, 0, insideRadius, angle + arcSize, angle, true);
+      ctx.moveTo(0,0);
+      ctx.arc(0, 0, radius * 0.9, angle, angle + arcSize, false);
+      ctx.closePath();
       ctx.fill();
 
+      // Draw segment separator
+      ctx.strokeStyle = '#E0E0E0'; 
+      ctx.lineWidth = 1;
+      ctx.stroke();
+
+      // Draw text
       ctx.save();
-      ctx.fillStyle = "hsl(var(--primary-foreground))";
+      ctx.fillStyle = prizeTextColor;
+      ctx.font = `bold ${radius * 0.08}px "Space Grotesk", sans-serif`;
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
       ctx.translate(
         textRadius * Math.cos(angle + arcSize / 2),
         textRadius * Math.sin(angle + arcSize / 2)
       );
       ctx.rotate(angle + arcSize / 2 + Math.PI / 2);
       const text = prizes[i].title;
-      ctx.fillText(text, -ctx.measureText(text).width / 2, 0);
+      ctx.fillText(text, 0, 0);
       ctx.restore();
     }
-    ctx.restore();
     
-    // Pointer
-    ctx.fillStyle = '#FFD700';
+    ctx.restore(); // Restore context after drawing segments
+
+    // 3. Draw Center Metal Hub
+    const metalGradient = ctx.createRadialGradient(0, 0, 0, 0, 0, insideRadius);
+    metalGradient.addColorStop(0, metalColorLight);
+    metalGradient.addColorStop(1, metalColorDark);
+
+    ctx.save();
+    ctx.translate(center, center);
+    ctx.fillStyle = metalGradient;
     ctx.beginPath();
-    const pointerY = center - radius - radius*0.05;
-    ctx.moveTo(center - radius*0.08, pointerY);
-    ctx.lineTo(center + radius*0.08, pointerY);
-    ctx.lineTo(center, pointerY + radius*0.1);
-    ctx.closePath();
+    ctx.arc(0, 0, insideRadius, 0, 2 * Math.PI);
     ctx.fill();
-    ctx.strokeStyle = "hsl(var(--background))";
+
+    ctx.strokeStyle = metalColorDark;
     ctx.lineWidth = 2;
     ctx.stroke();
+    ctx.restore();
 
-    // Center circle
-    ctx.fillStyle = "hsl(var(--background))";
+    
+    // 4. Draw Pointer (the "ball")
+    const pointerRadius = radius * 0.05;
+    const pointerY = center - (radius * 0.88) + pointerRadius;
+
+    ctx.fillStyle = 'white';
     ctx.beginPath();
-    ctx.arc(center, center, insideRadius * 0.8, 0, 2 * Math.PI);
+    ctx.arc(center, pointerY, pointerRadius, 0, 2 * Math.PI);
+    ctx.fill();
+    
+    // Add a little shine to the ball
+    const shineGradient = ctx.createRadialGradient(center - pointerRadius*0.3, pointerY - pointerRadius*0.3, 1, center, pointerY, pointerRadius);
+    shineGradient.addColorStop(0, 'rgba(255,255,255,0.8)');
+    shineGradient.addColorStop(1, 'rgba(255,255,255,0)');
+    ctx.fillStyle = shineGradient;
     ctx.fill();
   };
 
