@@ -1,8 +1,9 @@
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
-import { ArrowRight, Gift, Heart, Sparkles, Star, Users, CheckCircle } from 'lucide-react';
+import { ArrowRight, Gift, Heart, Users, Star, CheckCircle } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
+import { LandingRoulette } from '@/components/landing-roulette';
 
 export default function LandingPage() {
   return (
@@ -48,14 +49,14 @@ export default function LandingPage() {
                 <h3 className="text-xl font-bold">1. Descubre</h3>
                 <p className="mt-2 text-muted-foreground">Explora nuestra selección de modelos y encuentra a tus favoritas.</p>
               </Card>
-              <Card className="text-center p-8 bg-card/50">
-                 <div className="flex justify-center mb-4">
-                  <div className="bg-primary/20 text-primary rounded-full p-4">
-                    <Sparkles className="h-8 w-8" />
-                  </div>
+              <Card className="relative text-center p-8 bg-card/50 overflow-hidden">
+                <div className="absolute inset-0">
+                  <LandingRoulette />
                 </div>
-                <h3 className="text-xl font-bold">2. Gira</h3>
-                <p className="mt-2 text-muted-foreground">Usa tus tokens para girar la ruleta y tener la oportunidad de ganar premios.</p>
+                <div className="relative z-10 flex flex-col items-center justify-center h-full bg-card/80 backdrop-blur-sm rounded-lg p-4">
+                    <h3 className="text-xl font-bold text-shadow-lg shadow-black">2. Gira</h3>
+                    <p className="mt-2 text-muted-foreground text-shadow-lg shadow-black">Usa tus tokens para girar la ruleta y tener la oportunidad de ganar premios.</p>
+                </div>
               </Card>
               <Card className="text-center p-8 bg-card/50">
                  <div className="flex justify-center mb-4">
