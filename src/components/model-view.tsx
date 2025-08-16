@@ -7,6 +7,7 @@ import { mockPrizes, mockSpins } from "@/lib/mock-data";
 import { Roulette } from "@/components/roulette";
 import { SpinPanel } from "@/components/spin-panel";
 import { WinnersList } from "@/components/winners-list";
+import { WinDialog } from "@/components/win-dialog";
 import { cn } from "@/lib/utils";
 import { useState, useEffect } from "react";
 import type { Model, Prize, Reward, Spin } from "@/lib/types";
@@ -28,6 +29,7 @@ export function ModelView({ model }: ModelViewProps) {
   const [winners, setWinners] = useState<Spin[]>(mockSpins);
   const [aiMessage, setAiMessage] = useState<string | null>(null);
   const [isLoadingMessage, setIsLoadingMessage] = useState(false);
+  const [isWinDialogOpen, setIsWinDialogOpen] = useState(false);
 
   useEffect(() => {
     // This effect runs when the spin is finished and we have a result.
@@ -41,6 +43,7 @@ export function ModelView({ model }: ModelViewProps) {
         }).then(response => {
             setAiMessage(response.message);
             setIsLoadingMessage(false);
+            setIsWinDialogOpen(true); // Open the dialog once we have the message
 
             // Create a new reward object to be "delivered" to the user.
             const newReward: Reward = {
@@ -60,6 +63,7 @@ export function ModelView({ model }: ModelViewProps) {
             const fallbackMessage = "Congratulations! You won!";
             setAiMessage(fallbackMessage); // Show a fallback message on error
             setIsLoadingMessage(false);
+            setIsWinDialogOpen(true);
             
             // Also create a reward on error so the user still gets their prize.
             const newReward: Reward = {
@@ -71,10 +75,6 @@ export function ModelView({ model }: ModelViewProps) {
             };
             userRewards.unshift(newReward);
         });
-    } else if (!isSpinning) {
-        // Clear the message and result when we are ready for a new spin.
-        setAiMessage(null); 
-        setSpinResult(null);
     }
   }, [isSpinning, spinResult, model.displayName, model.avatarURL]);
 
@@ -124,45 +124,51 @@ export function ModelView({ model }: ModelViewProps) {
   const resetSpin = () => {
     setSpinResult(null);
     setAiMessage(null);
+    setIsWinDialogOpen(false);
   }
 
-
   return (
-    <div className="container mx-auto px-4 py-8">
-      <div className="flex flex-col items-center">
-        <Avatar className="h-24 w-24 border-4 border-primary">
-          <AvatarImage src={model.avatarURL} alt={model.displayName} data-ai-hint="portrait woman" />
-          <AvatarFallback>{model.displayName.charAt(0)}</AvatarFallback>
-        </Avatar>
-        <h1 className="mt-4 text-4xl font-bold">{model.displayName}</h1>
-         <Badge variant="outline" className="mt-2 capitalize">
-            <span className={cn("mr-2 h-2 w-2 rounded-full", model.status === 'online' ? 'bg-green-400 animate-pulse' : 'bg-gray-500')}></span>
-            {model.status}
-        </Badge>
-        <p className="mt-2 max-w-2xl text-center text-muted-foreground">{model.bio}</p>
-      </div>
+    <>
+      <div className="container mx-auto px-4 py-8 animate-in fade-in slide-in-from-bottom-4 duration-500">
+        <div className="flex flex-col items-center">
+          <Avatar className="h-24 w-24 border-4 border-primary">
+            <AvatarImage src={model.avatarURL} alt={model.displayName} data-ai-hint="portrait woman" />
+            <AvatarFallback>{model.displayName.charAt(0)}</AvatarFallback>
+          </Avatar>
+          <h1 className="mt-4 text-4xl font-bold">{model.displayName}</h1>
+           <Badge variant="outline" className="mt-2 capitalize">
+              <span className={cn("mr-2 h-2 w-2 rounded-full", model.status === 'online' ? 'bg-green-400 animate-pulse' : 'bg-gray-500')}></span>
+              {model.status}
+          </Badge>
+          <p className="mt-2 max-w-2xl text-center text-muted-foreground">{model.bio}</p>
+        </div>
 
-      <div className="mt-12 grid grid-cols-1 gap-8 lg:grid-cols-3">
-        <div className="lg:col-span-2">
-          <div className="relative mx-auto aspect-square max-w-xl">
-            <Roulette prizes={mockPrizes} isSpinning={isSpinning} spinResult={spinResult} />
+        <div className="mt-12 grid grid-cols-1 gap-8 lg:grid-cols-3">
+          <div className="lg:col-span-2">
+            <div className="relative mx-auto aspect-square max-w-xl">
+              <Roulette prizes={mockPrizes} isSpinning={isSpinning} spinResult={spinResult} />
+            </div>
+          </div>
+          <div className="flex flex-col gap-8">
+             <SpinPanel 
+              cost={model.spinCost} 
+              balance={userTokenBalance} 
+              isSpinning={isSpinning}
+              onSpin={handleSpin}
+              modelName={model.displayName}
+              isLoadingMessage={isLoadingMessage}
+              />
+             <WinnersList spins={winners} />
           </div>
         </div>
-        <div className="flex flex-col gap-8">
-           <SpinPanel 
-            cost={model.spinCost} 
-            balance={userTokenBalance} 
-            isSpinning={isSpinning}
-            onSpin={handleSpin}
-            onReset={resetSpin}
-            modelName={model.displayName}
-            spinResult={spinResult}
-            aiMessage={aiMessage}
-            isLoadingMessage={isLoadingMessage}
-            />
-           <WinnersList spins={winners} />
-        </div>
       </div>
-    </div>
+      <WinDialog 
+        isOpen={isWinDialogOpen}
+        onClose={resetSpin}
+        spinResult={spinResult}
+        aiMessage={aiMessage}
+        modelName={model.displayName}
+      />
+    </>
   );
 }
