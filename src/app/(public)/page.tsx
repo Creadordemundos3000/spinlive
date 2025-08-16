@@ -1,9 +1,12 @@
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
-import { ArrowRight, Gift, Heart, Users, Star, CheckCircle } from 'lucide-react';
+import { ArrowRight, Gift, Heart, Users, Star, CheckCircle, ImageIcon, Film, Mic, FileText } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { LandingRoulette } from '@/components/landing-roulette';
+import { ModelCard } from '@/components/model-card';
+import { mockModels } from '@/lib/mock-data';
+import { RewardShowcase } from '@/components/reward-showcase';
 
 export default function LandingPage() {
   return (
@@ -128,7 +131,55 @@ export default function LandingPage() {
             </div>
           </div>
         </section>
-        
+
+        {/* Meet the Models Section */}
+        <section className="w-full py-16 md:py-24 bg-secondary/20 border-y">
+            <div className="container mx-auto px-4 md:px-6">
+                <div className="text-center mb-12">
+                    <h2 className="text-3xl font-bold tracking-tighter sm:text-4xl">Conoce a las Modelos</h2>
+                    <p className="mt-3 max-w-2xl mx-auto text-muted-foreground">
+                        Una comunidad de modelos esperando conectar contigo.
+                    </p>
+                </div>
+                <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+                    {mockModels.slice(0, 4).map((model, index) => (
+                        <div
+                            key={model.id}
+                            className="animate-in fade-in slide-in-from-bottom-4 duration-500 fill-mode-both"
+                            style={{ animationDelay: `${index * 100}ms` }}
+                        >
+                            <ModelCard model={model} />
+                        </div>
+                    ))}
+                </div>
+                <div className="text-center mt-12">
+                    <Button asChild size="lg">
+                        <Link href="/home">
+                            Ver Todas las Modelos <ArrowRight className="ml-2 h-5 w-5" />
+                        </Link>
+                    </Button>
+                </div>
+            </div>
+        </section>
+
+        {/* Reward Types Section */}
+        <section className="w-full py-16 md:py-24">
+            <div className="container mx-auto px-4 md:px-6">
+                <div className="text-center mb-12">
+                    <h2 className="text-3xl font-bold tracking-tighter sm:text-4xl">Desbloquea Recompensas Exclusivas</h2>
+                    <p className="mt-3 max-w-2xl mx-auto text-muted-foreground">
+                        Cada giro puede desbloquear una variedad de contenido íntimo y personal.
+                    </p>
+                </div>
+                <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
+                   <RewardShowcase icon={<ImageIcon size={32} />} title="Fotos Privadas" description="Accede a galerías de fotos que no encontrarás en ningún otro lugar." />
+                   <RewardShowcase icon={<Film size={32} />} title="Videos Personales" description="Clips exclusivos y momentos grabados solo para ti." />
+                   <RewardShowcase icon={<Mic size={32} />} title="Mensajes de Voz" description="Escucha su voz susurrándote dulces palabras." />
+                   <RewardShowcase icon={<FileText size={32} />} title="Textos Coquetos" description="Recibe mensajes directos y personales que alegran tu día." />
+                </div>
+            </div>
+        </section>
+
         {/* Testimonials Section */}
         <section className="w-full py-16 md:py-24 bg-secondary/20 border-y">
             <div className="container mx-auto px-4 md:px-6">
