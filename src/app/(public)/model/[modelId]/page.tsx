@@ -21,19 +21,43 @@ export default function ModelPage({ params }: { params: { modelId: string } }) {
 
   const [isSpinning, setIsSpinning] = useState(false);
   const [spinResult, setSpinResult] = useState<Prize | null>(null);
-  const userTokenBalance = 1250; // Mock balance
+  const [userTokenBalance, setUserTokenBalance] = useState(1250); // Mock balance
+  const [winners, setWinners] = useState(mockSpins);
 
   const handleSpin = () => {
     if (userTokenBalance < model.spinCost) return;
+
+    setUserTokenBalance(prev => prev - model.spinCost);
     setIsSpinning(true);
     setSpinResult(null);
 
-    // Determine the winning prize
-    const winningPrize = mockPrizes[Math.floor(Math.random() * mockPrizes.length)];
+    // Determine the winning prize based on probability
+    const randomNumber = Math.random();
+    let cumulativeProbability = 0;
+    const winningPrize = mockPrizes.find(prize => {
+        cumulativeProbability += prize.probability;
+        return randomNumber <= cumulativeProbability;
+    }) || mockPrizes[0]; // Fallback to first prize
+    
     setSpinResult(winningPrize);
 
     setTimeout(() => {
         setIsSpinning(false);
+        // Add new winner to the list
+        const newWinner = {
+            id: `spin${Date.now()}`,
+            userId: 'user-id-placeholder',
+            userName: 'You',
+            userAvatar: 'https://placehold.co/40x40.png',
+            modelId: model.id,
+            prizeTitle: winningPrize.title,
+            createdAt: new Date(),
+        };
+        setWinners(prev => [newWinner, ...prev]);
+
+        if (winningPrize.tokensPayout) {
+            setUserTokenBalance(prev => prev + winningPrize.tokensPayout!);
+        }
     }, 5000); // 5 second spin
   };
 
@@ -68,7 +92,7 @@ export default function ModelPage({ params }: { params: { modelId: string } }) {
             modelName={model.displayName}
             spinResult={spinResult}
             />
-           <WinnersList spins={mockSpins} />
+           <WinnersList spins={winners} />
         </div>
       </div>
     </div>
