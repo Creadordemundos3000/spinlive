@@ -3,33 +3,37 @@
 
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
-import { mockPrizes, mockSpins, mockRewards } from "@/lib/mock-data";
+import { mockPrizes, mockSpins } from "@/lib/mock-data";
 import { Roulette } from "@/components/roulette";
 import { SpinPanel } from "@/components/spin-panel";
 import { WinnersList } from "@/components/winners-list";
 import { cn } from "@/lib/utils";
 import { useState, useEffect } from "react";
-import type { Model, Prize, Reward } from "@/lib/types";
+import type { Model, Prize, Reward, Spin } from "@/lib/types";
 import { reactiveMessage } from "@/ai/flows/reactive-message";
+
+// In a real app, this would be fetched from a global state/context or an API
+// For now, we'll import it to demonstrate the functionality.
+// Note: This is not a persistent solution. Rewards will reset on page refresh.
+export let userRewards: Reward[] = [];
 
 interface ModelViewProps {
     model: Model;
 }
 
-// NOTE: In a real app, this would be fetched or managed globally
-let userRewards = [...mockRewards];
-
 export function ModelView({ model }: ModelViewProps) {
   const [isSpinning, setIsSpinning] = useState(false);
   const [spinResult, setSpinResult] = useState<Prize | null>(null);
   const [userTokenBalance, setUserTokenBalance] = useState(1250); // Mock balance
-  const [winners, setWinners] = useState(mockSpins);
+  const [winners, setWinners] = useState<Spin[]>(mockSpins);
   const [aiMessage, setAiMessage] = useState<string | null>(null);
   const [isLoadingMessage, setIsLoadingMessage] = useState(false);
 
   useEffect(() => {
+    // This effect runs when the spin is finished and we have a result.
     if (!isSpinning && spinResult) {
         setIsLoadingMessage(true);
+        // Call the Genkit flow to get a personalized message.
         reactiveMessage({
             username: "Spin-Winner", // Placeholder username
             modelName: model.displayName,
@@ -38,7 +42,7 @@ export function ModelView({ model }: ModelViewProps) {
             setAiMessage(response.message);
             setIsLoadingMessage(false);
 
-            // Create and "deliver" the reward after the message is received
+            // Create a new reward object to be "delivered" to the user.
             const newReward: Reward = {
               id: `reward${Date.now()}`,
               model: { displayName: model.displayName, avatarURL: model.avatarURL },
@@ -46,16 +50,18 @@ export function ModelView({ model }: ModelViewProps) {
               deliveredAt: new Date(),
               message: response.message,
             };
+            
             // In a real app, you'd send this to a backend.
-            // For now, we'll add it to our mock data array.
+            // For this demo, we add it to a simple array that the inbox page reads.
             userRewards.unshift(newReward);
 
         }).catch(error => {
             console.error("Failed to get reactive message:", error);
             const fallbackMessage = "Congratulations! You won!";
-            setAiMessage(fallbackMessage); // Fallback message
+            setAiMessage(fallbackMessage); // Show a fallback message on error
             setIsLoadingMessage(false);
             
+            // Also create a reward on error so the user still gets their prize.
             const newReward: Reward = {
               id: `reward${Date.now()}`,
               model: { displayName: model.displayName, avatarURL: model.avatarURL },
@@ -66,7 +72,9 @@ export function ModelView({ model }: ModelViewProps) {
             userRewards.unshift(newReward);
         });
     } else if (!isSpinning) {
-        setAiMessage(null); // Clear message when ready to spin again
+        // Clear the message and result when we are ready for a new spin.
+        setAiMessage(null); 
+        setSpinResult(null);
     }
   }, [isSpinning, spinResult, model.displayName, model.avatarURL]);
 
@@ -74,25 +82,28 @@ export function ModelView({ model }: ModelViewProps) {
   const handleSpin = () => {
     if (userTokenBalance < model.spinCost || isSpinning) return;
 
+    // 1. Update state for the new spin
     setUserTokenBalance(prev => prev - model.spinCost);
     setIsSpinning(true);
     setSpinResult(null);
     setAiMessage(null);
 
-    // Determine the winning prize based on probability
+    // 2. Determine the winning prize based on its probability
     const randomNumber = Math.random();
     let cumulativeProbability = 0;
     const winningPrize = mockPrizes.find(prize => {
         cumulativeProbability += prize.probability;
         return randomNumber <= cumulativeProbability;
-    }) || mockPrizes[mockPrizes.length - 1]; // Fallback to last prize
+    }) || mockPrizes[mockPrizes.length - 1]; // Fallback to the last prize
     
+    // 3. Set the result. The useEffect above will trigger the AI message fetch.
     setSpinResult(winningPrize);
 
+    // 4. After the animation duration, update the UI.
     setTimeout(() => {
         setIsSpinning(false);
-        // Add new winner to the list
-        const newWinner = {
+        // Add the new winner to the "Latest Winners" list
+        const newWinner: Spin = {
             id: `spin${Date.now()}`,
             userId: 'user-id-placeholder',
             userName: 'You',
@@ -103,11 +114,17 @@ export function ModelView({ model }: ModelViewProps) {
         };
         setWinners(prev => [newWinner, ...prev]);
 
+        // If the prize includes a token payout, add it to the user's balance.
         if (winningPrize.tokensPayout) {
             setUserTokenBalance(prev => prev + winningPrize.tokensPayout!);
         }
-    }, 5000); // 5 second spin
+    }, 5000); // This duration should match the roulette animation time.
   };
+
+  const resetSpin = () => {
+    setSpinResult(null);
+    setAiMessage(null);
+  }
 
 
   return (
@@ -137,6 +154,7 @@ export function ModelView({ model }: ModelViewProps) {
             balance={userTokenBalance} 
             isSpinning={isSpinning}
             onSpin={handleSpin}
+            onReset={resetSpin}
             modelName={model.displayName}
             spinResult={spinResult}
             aiMessage={aiMessage}

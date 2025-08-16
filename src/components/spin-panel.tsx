@@ -2,7 +2,7 @@
 'use client';
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Coins, Sparkles, BotMessageSquare } from "lucide-react";
+import { Coins, Sparkles, BotMessageSquare, Gift, ArrowRight } from "lucide-react";
 import Link from "next/link";
 import type { Prize } from "@/lib/types";
 
@@ -11,13 +11,46 @@ interface SpinPanelProps {
     balance: number;
     isSpinning: boolean;
     onSpin: () => void;
+    onReset: () => void;
     modelName: string;
     spinResult: Prize | null;
     aiMessage: string | null;
     isLoadingMessage: boolean;
 }
 
-export function SpinPanel({ cost, balance, isSpinning, onSpin, modelName, spinResult, aiMessage, isLoadingMessage }: SpinPanelProps) {
+export function SpinPanel({ cost, balance, isSpinning, onSpin, onReset, modelName, spinResult, aiMessage, isLoadingMessage }: SpinPanelProps) {
+    const hasWon = spinResult && !isSpinning;
+    
+    // Show this view if the user has won and the AI message has been received
+    if (hasWon && aiMessage) {
+       return (
+        <Card className="bg-card/50 shadow-lg text-center">
+             <CardHeader>
+                <CardTitle className="flex items-center justify-center gap-2 text-primary">
+                    <Gift className="h-6 w-6" />
+                    You won: {spinResult.title}!
+                </CardTitle>
+                 <CardDescription>{spinResult.description}</CardDescription>
+            </CardHeader>
+             <CardContent className="flex flex-col items-center gap-4">
+                 <div className="w-full rounded-lg bg-secondary/30 p-4">
+                     <p className="text-sm text-muted-foreground mb-2">A message from {modelName}:</p>
+                    <p className="italic text-primary">"{aiMessage}"</p>
+                </div>
+                <Button onClick={onReset} className="w-full">
+                    Spin Again <Sparkles className="ml-2 h-4 w-4" />
+                </Button>
+                <Button variant="outline" className="w-full" asChild>
+                    <Link href="/inbox">
+                        Go to your Inbox <ArrowRight className="ml-2 h-4 w-4" />
+                    </Link>
+                </Button>
+            </CardContent>
+        </Card>
+       )
+    }
+
+    // This is the default/spinning view
     return (
         <Card className="bg-card/50 shadow-lg">
             <CardHeader>
@@ -25,8 +58,10 @@ export function SpinPanel({ cost, balance, isSpinning, onSpin, modelName, spinRe
                 {!isSpinning && !spinResult && (
                     <CardDescription>Your chance to win exclusive rewards!</CardDescription>
                 )}
-                {isSpinning && (
-                     <CardDescription className="text-primary animate-pulse">Good luck!</CardDescription>
+                {(isSpinning || isLoadingMessage) && (
+                     <CardDescription className="text-primary animate-pulse">
+                        {isSpinning ? 'Good luck!' : 'Waiting for message...'}
+                    </CardDescription>
                 )}
             </CardHeader>
             <CardContent className="flex flex-col items-center gap-4">
@@ -43,8 +78,6 @@ export function SpinPanel({ cost, balance, isSpinning, onSpin, modelName, spinRe
                             <BotMessageSquare className="h-5 w-5 animate-pulse" />
                             <span>{modelName} is typing...</span>
                         </div>
-                    ) : aiMessage ? (
-                        <p className="italic text-primary">"{aiMessage}"</p>
                     ) : (
                          <p className="text-muted-foreground">Spin to see a message from {modelName}!</p>
                     )}
@@ -53,7 +86,7 @@ export function SpinPanel({ cost, balance, isSpinning, onSpin, modelName, spinRe
                     size="lg" 
                     className="w-full py-8 text-lg font-bold"
                     onClick={onSpin}
-                    disabled={isSpinning || balance < cost}
+                    disabled={isSpinning || balance < cost || isLoadingMessage}
                 >
                     <Sparkles className="mr-2 h-6 w-6" />
                     {isSpinning ? 'Spinning...' : (
