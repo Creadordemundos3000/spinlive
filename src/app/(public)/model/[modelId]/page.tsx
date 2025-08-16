@@ -9,8 +9,9 @@ import { Roulette } from "@/components/roulette";
 import { SpinPanel } from "@/components/spin-panel";
 import { WinnersList } from "@/components/winners-list";
 import { cn } from "@/lib/utils";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import type { Prize } from "@/lib/types";
+import { reactiveMessage } from "@/ai/flows/reactive-message";
 
 export default function ModelPage({ params }: { params: { modelId: string } }) {
   const model = mockModels.find(m => m.id === params.modelId);
@@ -23,9 +24,32 @@ export default function ModelPage({ params }: { params: { modelId: string } }) {
   const [spinResult, setSpinResult] = useState<Prize | null>(null);
   const [userTokenBalance, setUserTokenBalance] = useState(1250); // Mock balance
   const [winners, setWinners] = useState(mockSpins);
+  const [aiMessage, setAiMessage] = useState<string | null>(null);
+  const [isLoadingMessage, setIsLoadingMessage] = useState(false);
+
+  useEffect(() => {
+    if (!isSpinning && spinResult) {
+        setIsLoadingMessage(true);
+        reactiveMessage({
+            username: "Spin-Winner", // Placeholder username
+            modelName: model.displayName,
+            prizeTitle: spinResult.title,
+        }).then(response => {
+            setAiMessage(response.message);
+            setIsLoadingMessage(false);
+        }).catch(error => {
+            console.error("Failed to get reactive message:", error);
+            setAiMessage("Congratulations! You won!"); // Fallback message
+            setIsLoadingMessage(false);
+        });
+    } else if (!isSpinning) {
+        setAiMessage(null); // Clear message when ready to spin again
+    }
+}, [isSpinning, spinResult, model.displayName]);
+
 
   const handleSpin = () => {
-    if (userTokenBalance < model.spinCost) return;
+    if (userTokenBalance < model.spinCost || isSpinning) return;
 
     setUserTokenBalance(prev => prev - model.spinCost);
     setIsSpinning(true);
@@ -91,6 +115,8 @@ export default function ModelPage({ params }: { params: { modelId: string } }) {
             onSpin={handleSpin}
             modelName={model.displayName}
             spinResult={spinResult}
+            aiMessage={aiMessage}
+            isLoadingMessage={isLoadingMessage}
             />
            <WinnersList spins={winners} />
         </div>

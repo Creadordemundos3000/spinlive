@@ -4,8 +4,6 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Coins, Sparkles, BotMessageSquare } from "lucide-react";
 import Link from "next/link";
-import { useState, useEffect } from "react";
-import { reactiveMessage } from "@/ai/flows/reactive-message";
 import type { Prize } from "@/lib/types";
 
 interface SpinPanelProps {
@@ -15,32 +13,11 @@ interface SpinPanelProps {
     onSpin: () => void;
     modelName: string;
     spinResult: Prize | null;
+    aiMessage: string | null;
+    isLoadingMessage: boolean;
 }
 
-export function SpinPanel({ cost, balance, isSpinning, onSpin, modelName, spinResult }: SpinPanelProps) {
-    const [aiMessage, setAiMessage] = useState<string | null>(null);
-    const [isLoadingMessage, setIsLoadingMessage] = useState(false);
-
-    useEffect(() => {
-        if (!isSpinning && spinResult) {
-            setIsLoadingMessage(true);
-            reactiveMessage({
-                username: "Spin-Winner", // Placeholder username
-                modelName: modelName,
-                prizeTitle: spinResult.title,
-            }).then(response => {
-                setAiMessage(response.message);
-                setIsLoadingMessage(false);
-            }).catch(error => {
-                console.error("Failed to get reactive message:", error);
-                setAiMessage("Congratulations! You won!"); // Fallback message
-                setIsLoadingMessage(false);
-            });
-        } else if (!isSpinning) {
-            setAiMessage(null); // Clear message when ready to spin again
-        }
-    }, [isSpinning, spinResult, modelName]);
-
+export function SpinPanel({ cost, balance, isSpinning, onSpin, modelName, spinResult, aiMessage, isLoadingMessage }: SpinPanelProps) {
     return (
         <Card className="bg-card/50 shadow-lg">
             <CardHeader>
