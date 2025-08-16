@@ -3,18 +3,21 @@
 
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
-import { mockPrizes, mockSpins } from "@/lib/mock-data";
+import { mockPrizes, mockSpins, mockRewards } from "@/lib/mock-data";
 import { Roulette } from "@/components/roulette";
 import { SpinPanel } from "@/components/spin-panel";
 import { WinnersList } from "@/components/winners-list";
 import { cn } from "@/lib/utils";
 import { useState, useEffect } from "react";
-import type { Model, Prize } from "@/lib/types";
+import type { Model, Prize, Reward } from "@/lib/types";
 import { reactiveMessage } from "@/ai/flows/reactive-message";
 
 interface ModelViewProps {
     model: Model;
 }
+
+// NOTE: In a real app, this would be fetched or managed globally
+let userRewards = [...mockRewards];
 
 export function ModelView({ model }: ModelViewProps) {
   const [isSpinning, setIsSpinning] = useState(false);
@@ -34,15 +37,38 @@ export function ModelView({ model }: ModelViewProps) {
         }).then(response => {
             setAiMessage(response.message);
             setIsLoadingMessage(false);
+
+            // Create and "deliver" the reward after the message is received
+            const newReward: Reward = {
+              id: `reward${Date.now()}`,
+              model: { displayName: model.displayName, avatarURL: model.avatarURL },
+              prize: spinResult,
+              deliveredAt: new Date(),
+              message: response.message,
+            };
+            // In a real app, you'd send this to a backend.
+            // For now, we'll add it to our mock data array.
+            userRewards.unshift(newReward);
+
         }).catch(error => {
             console.error("Failed to get reactive message:", error);
-            setAiMessage("Congratulations! You won!"); // Fallback message
+            const fallbackMessage = "Congratulations! You won!";
+            setAiMessage(fallbackMessage); // Fallback message
             setIsLoadingMessage(false);
+            
+            const newReward: Reward = {
+              id: `reward${Date.now()}`,
+              model: { displayName: model.displayName, avatarURL: model.avatarURL },
+              prize: spinResult,
+              deliveredAt: new Date(),
+              message: fallbackMessage,
+            };
+            userRewards.unshift(newReward);
         });
     } else if (!isSpinning) {
         setAiMessage(null); // Clear message when ready to spin again
     }
-  }, [isSpinning, spinResult, model.displayName]);
+  }, [isSpinning, spinResult, model.displayName, model.avatarURL]);
 
 
   const handleSpin = () => {
@@ -59,7 +85,7 @@ export function ModelView({ model }: ModelViewProps) {
     const winningPrize = mockPrizes.find(prize => {
         cumulativeProbability += prize.probability;
         return randomNumber <= cumulativeProbability;
-    }) || mockPrizes[0]; // Fallback to first prize
+    }) || mockPrizes[mockPrizes.length - 1]; // Fallback to last prize
     
     setSpinResult(winningPrize);
 

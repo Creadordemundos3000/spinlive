@@ -1,16 +1,25 @@
+
+'use client';
 import { RewardCard } from "@/components/reward-card";
 import { mockRewards } from "@/lib/mock-data";
 
+// In a real app, this would be fetched from a global state/context or an API
+// For now, we'll import it to demonstrate the functionality.
+// Note: This is not a persistent solution. Rewards will reset on page refresh.
+import { userRewards } from "@/components/model-view";
+
 export default function InboxPage() {
+  const rewards = userRewards || mockRewards; // Fallback to initial mock data
+
   return (
     <div className="container mx-auto px-4 py-8 md:py-12">
       <div className="mb-8">
         <h1 className="text-4xl font-bold tracking-tighter">Your Rewards Inbox</h1>
         <p className="mt-2 text-muted-foreground">All the exclusive content you've won is right here.</p>
       </div>
-      {mockRewards.length > 0 ? (
+      {rewards.length > 0 ? (
         <div className="space-y-6">
-          {mockRewards.map((reward) => (
+          {rewards.map((reward) => (
             <RewardCard key={reward.id} reward={reward} />
           ))}
         </div>

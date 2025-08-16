@@ -62,7 +62,7 @@ export const mockTokenPackages: TokenPackage[] = [
   { id: 'pkg4', tokens: 5000, priceUSD: 50, bonusTokens: 750 },
 ];
 
-export const mockRewards: Reward[] = [
+export let mockRewards: Reward[] = [
   {
     id: 'reward1',
     model: { displayName: 'Luna', avatarURL: 'https://placehold.co/128x128.png' },
