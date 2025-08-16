@@ -54,6 +54,9 @@ export default function LandingPage() {
                   <LandingRoulette />
                 </div>
                 <div className="relative z-10 flex flex-col items-center justify-center h-full bg-card/80 backdrop-blur-sm rounded-lg p-4">
+                    <div className="bg-primary/20 text-primary rounded-full p-4 mb-4">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-rotate-cw"><path d="M21 2v6h-6"/><path d="M21 13a9 9 0 1 1-3-7.7L21 8"/></svg>
+                    </div>
                     <h3 className="text-xl font-bold text-shadow-lg shadow-black">2. Gira</h3>
                     <p className="mt-2 text-muted-foreground text-shadow-lg shadow-black">Usa tus tokens para girar la ruleta y tener la oportunidad de ganar premios.</p>
                 </div>

@@ -1,23 +1,18 @@
+
 'use client';
 
 import { useEffect, useRef } from 'react';
 
 const segmentColors = [
-    "#D4AF37",
-    "#C81D25",
-    "#212121",
-    "#C81D25",
-    "#212121",
-    "#C81D25",
-    "#212121",
-    "#C81D25",
+    "#A050BE", // primary
+    "#222222", // background
+    "#7DF9FF", // accent
+    "#222222",
+    "#A050BE",
+    "#222222",
+    "#7DF9FF",
+    "#222222",
 ];
-const prizeTextColor = "#FFFFFF";
-const woodColorDark = "#5C3D2E";
-const woodColorLight = "#8D6E63";
-const metalColorDark = "#BDBDBD";
-const metalColorLight = "#F5F5F5";
-
 
 export function LandingRoulette() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -28,19 +23,28 @@ export function LandingRoulette() {
     if (!canvas) return;
 
     const dpr = window.devicePixelRatio || 1;
-    const rect = canvas.getBoundingClientRect();
-    canvas.width = rect.width * dpr;
-    canvas.height = rect.height * dpr;
-    const ctx = canvas.getContext('2d');
-    if (!ctx) return;
-    ctx.scale(dpr, dpr);
+    let rect = canvas.getBoundingClientRect();
+    
+    const setCanvasDimensions = () => {
+        rect = canvas.parentElement!.getBoundingClientRect();
+        canvas.width = rect.width * dpr;
+        canvas.height = rect.height * dpr;
+        const ctx = canvas.getContext('2d');
+        if (!ctx) return;
+        ctx.scale(dpr, dpr);
+    }
+    
+    setCanvasDimensions();
 
     const numPrizes = segmentColors.length;
     const arcSize = (2 * Math.PI) / numPrizes;
-    const center = canvas.width / (2 * dpr);
-    const radius = center * 0.9;
     
     const drawRoulette = (rot: number) => {
+        const ctx = canvas.getContext('2d');
+        if (!ctx) return;
+        const center = (canvas.width / dpr) / 2;
+        const radius = center * 0.95;
+
         ctx.clearRect(0, 0, canvas.width, canvas.height);
         ctx.save();
         ctx.translate(center, center);
@@ -52,26 +56,19 @@ export function LandingRoulette() {
 
             ctx.beginPath();
             ctx.moveTo(0,0);
-            ctx.arc(0, 0, radius * 0.9, angle, angle + arcSize, false);
+            ctx.arc(0, 0, radius, angle, angle + arcSize, false);
             ctx.closePath();
             ctx.fill();
-            
-            ctx.strokeStyle = '#E0E0E0'; 
-            ctx.lineWidth = 1;
-            ctx.stroke();
         }
         
         ctx.restore();
 
-        const metalGradient = ctx.createRadialGradient(0, 0, 0, 0, 0, radius * 0.2);
-        metalGradient.addColorStop(0, metalColorLight);
-        metalGradient.addColorStop(1, metalColorDark);
-
+        // Center circle
         ctx.save();
         ctx.translate(center, center);
-        ctx.fillStyle = metalGradient;
+        ctx.fillStyle = '#222222';
         ctx.beginPath();
-        ctx.arc(0, 0, radius * 0.2, 0, 2 * Math.PI);
+        ctx.arc(0, 0, radius * 0.15, 0, 2 * Math.PI);
         ctx.fill();
         ctx.restore();
     }
@@ -86,8 +83,11 @@ export function LandingRoulette() {
 
     animate();
 
+    window.addEventListener('resize', setCanvasDimensions);
+
     return () => {
       cancelAnimationFrame(animationFrameId);
+      window.removeEventListener('resize', setCanvasDimensions);
     };
   }, []);
 
