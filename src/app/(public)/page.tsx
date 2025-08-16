@@ -196,20 +196,6 @@ export default function LandingPage() {
           </div>
         </section>
       </main>
-      
-      {/* Footer */}
-      <footer className="w-full py-6 px-4 md:px-6 border-t bg-background">
-          <div className="container mx-auto flex flex-col md:flex-row justify-between items-center text-sm text-muted-foreground">
-            <div className="flex items-center gap-2">
-                 <Sparkles className="h-5 w-5 text-primary" />
-                 <span>© {new Date().getFullYear()} SpinLive. Todos los derechos reservados.</span>
-            </div>
-            <div className="flex gap-4 mt-4 md:mt-0">
-                <Link href="#" className="hover:text-primary">Términos de Servicio</Link>
-                <Link href="#" className="hover:text-primary">Política de Privacidad</Link>
-            </div>
-          </div>
-      </footer>
     </div>
   );
 }
@@ -233,4 +219,3 @@ function CheckCircle(props: React.SVGProps<SVGSVGElement>) {
         </svg>
     );
 }
-    
