@@ -1,13 +1,15 @@
+
 'use client';
 
 import type { Prize } from '@/lib/types';
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 interface RouletteProps {
   prizes: Prize[];
+  isSpinning: boolean;
+  spinResult: Prize | null;
 }
 
-// Pre-defined color scheme for the wheel segments
 const segmentColors = [
     "hsl(var(--primary))",
     "hsl(var(--accent))",
@@ -17,12 +19,16 @@ const segmentColors = [
     "#EC4899", // pink-500
 ];
 
-export function Roulette({ prizes }: RouletteProps) {
+export function Roulette({ prizes, isSpinning, spinResult }: RouletteProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const rotation = useRef(0);
-  const isBrowser = typeof window !== 'undefined';
+  const spinVelocity = useRef(0);
+  const finalAngle = useRef(0);
+  const [spinStartTime, setSpinStartTime] = useState<number | null>(null);
 
-  const drawRoulette = () => {
+  const prizeAngles = useRef<number[]>([]);
+
+  const drawRoulette = (rot: number) => {
     const canvas = canvasRef.current;
     if (!canvas) return;
     const ctx = canvas.getContext('2d');
@@ -40,10 +46,11 @@ export function Roulette({ prizes }: RouletteProps) {
 
     ctx.save();
     ctx.translate(center, center);
-    ctx.rotate(rotation.current);
+    ctx.rotate(rot);
 
     for (let i = 0; i < numPrizes; i++) {
       const angle = i * arcSize;
+       prizeAngles.current[i] = angle;
       ctx.fillStyle = segmentColors[i % segmentColors.length];
 
       ctx.beginPath();
@@ -65,7 +72,7 @@ export function Roulette({ prizes }: RouletteProps) {
     ctx.restore();
     
     // Pointer
-    ctx.fillStyle = '#FFD700'; // Gold color for the pointer
+    ctx.fillStyle = '#FFD700';
     ctx.beginPath();
     const pointerY = center - radius - radius*0.05;
     ctx.moveTo(center - radius*0.08, pointerY);
@@ -85,19 +92,69 @@ export function Roulette({ prizes }: RouletteProps) {
   };
 
   useEffect(() => {
-    if (!isBrowser) return;
-
     const canvas = canvasRef.current;
     if (canvas) {
-      const dpr = window.devicePixelRatio || 1;
-      const rect = canvas.getBoundingClientRect();
-      canvas.width = rect.width * dpr;
-      canvas.height = rect.height * dpr;
-      const ctx = canvas.getContext('2d');
-      ctx?.scale(dpr, dpr);
-      drawRoulette();
+        const dpr = window.devicePixelRatio || 1;
+        const rect = canvas.getBoundingClientRect();
+        canvas.width = rect.width * dpr;
+        canvas.height = rect.height * dpr;
+        const ctx = canvas.getContext('2d');
+        ctx?.scale(dpr, dpr);
+        drawRoulette(rotation.current);
     }
-  }, [prizes, isBrowser]);
+  }, [prizes]);
+
+  useEffect(() => {
+    if (isSpinning) {
+        setSpinStartTime(Date.now());
+        spinVelocity.current = 0.3; // Initial velocity
+
+        if (spinResult) {
+          const prizeIndex = prizes.findIndex(p => p.id === spinResult.id);
+          const arcSize = (2 * Math.PI) / prizes.length;
+          // Calculate the middle of the winning prize segment
+          const prizeAngle = prizeAngles.current[prizeIndex] + arcSize / 2;
+          // Calculate final angle to stop at the prize
+          // Add random offset within the segment and multiple full rotations
+          const randomOffset = (Math.random() - 0.5) * arcSize * 0.8;
+          finalAngle.current = (2 * Math.PI) - prizeAngle + randomOffset + (Math.PI * 10); // Stop pointer at the top
+        } else {
+            finalAngle.current = Math.random() * Math.PI * 2 + (Math.PI * 10);
+        }
+
+    }
+  }, [isSpinning, spinResult, prizes]);
+
+
+  useEffect(() => {
+    let animationFrameId: number;
+
+    const animate = () => {
+        if (isSpinning && spinStartTime) {
+            const elapsedTime = Date.now() - spinStartTime;
+            const spinDuration = 5000; // 5 seconds
+            
+            if (elapsedTime < spinDuration) {
+                const timeFraction = elapsedTime / spinDuration;
+                // Ease-out cubic function: starts fast, slows down at the end
+                const easeOutCubic = 1 - Math.pow(1 - timeFraction, 5);
+                rotation.current = easeOutCubic * finalAngle.current;
+            } else {
+                rotation.current = finalAngle.current;
+            }
+            drawRoulette(rotation.current);
+            animationFrameId = requestAnimationFrame(animate);
+        }
+    };
+
+    if (isSpinning) {
+      animate();
+    }
+
+    return () => {
+      cancelAnimationFrame(animationFrameId);
+    };
+  }, [isSpinning, spinStartTime, finalAngle.current]);
 
   return <canvas ref={canvasRef} className="h-full w-full"></canvas>;
 }

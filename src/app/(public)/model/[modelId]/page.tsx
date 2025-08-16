@@ -1,3 +1,6 @@
+
+'use client';
+
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { mockModels, mockPrizes, mockSpins } from "@/lib/mock-data";
@@ -6,6 +9,8 @@ import { Roulette } from "@/components/roulette";
 import { SpinPanel } from "@/components/spin-panel";
 import { WinnersList } from "@/components/winners-list";
 import { cn } from "@/lib/utils";
+import { useState } from "react";
+import type { Prize } from "@/lib/types";
 
 export default function ModelPage({ params }: { params: { modelId: string } }) {
   const model = mockModels.find(m => m.id === params.modelId);
@@ -14,7 +19,24 @@ export default function ModelPage({ params }: { params: { modelId: string } }) {
     notFound();
   }
 
+  const [isSpinning, setIsSpinning] = useState(false);
+  const [spinResult, setSpinResult] = useState<Prize | null>(null);
   const userTokenBalance = 1250; // Mock balance
+
+  const handleSpin = () => {
+    if (userTokenBalance < model.spinCost) return;
+    setIsSpinning(true);
+    setSpinResult(null);
+
+    // Determine the winning prize
+    const winningPrize = mockPrizes[Math.floor(Math.random() * mockPrizes.length)];
+    setSpinResult(winningPrize);
+
+    setTimeout(() => {
+        setIsSpinning(false);
+    }, 5000); // 5 second spin
+  };
+
 
   return (
     <div className="container mx-auto px-4 py-8">
@@ -34,11 +56,18 @@ export default function ModelPage({ params }: { params: { modelId: string } }) {
       <div className="mt-12 grid grid-cols-1 gap-8 lg:grid-cols-3">
         <div className="lg:col-span-2">
           <div className="relative mx-auto aspect-square max-w-xl">
-            <Roulette prizes={mockPrizes} />
+            <Roulette prizes={mockPrizes} isSpinning={isSpinning} spinResult={spinResult} />
           </div>
         </div>
         <div className="flex flex-col gap-8">
-           <SpinPanel cost={model.spinCost} balance={userTokenBalance} />
+           <SpinPanel 
+            cost={model.spinCost} 
+            balance={userTokenBalance} 
+            isSpinning={isSpinning}
+            onSpin={handleSpin}
+            modelName={model.displayName}
+            spinResult={spinResult}
+            />
            <WinnersList spins={mockSpins} />
         </div>
       </div>
