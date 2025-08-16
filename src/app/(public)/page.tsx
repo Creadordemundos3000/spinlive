@@ -1,6 +1,6 @@
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
-import { ArrowRight, Gift, Heart, Sparkles, Star, Users } from 'lucide-react';
+import { ArrowRight, Gift, Heart, Sparkles, Star, Users, CheckCircle } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
 
@@ -16,7 +16,7 @@ export default function LandingPage() {
                 Gira, Gana y Conecta
               </h1>
               <p className="mt-4 text-lg md:text-xl text-muted-foreground animate-in fade-in slide-in-from-bottom-4 duration-500 delay-200">
-                Tu destino definitivo para obtener contenido exclusivo de tus modelos de IA favoritas. Gira la ruleta, desbloquea recompensas y vive una experiencia única.
+                Tu destino definitivo para obtener contenido exclusivo de tus modelos favoritas. Gira la ruleta, desbloquea recompensas y vive una experiencia única.
               </p>
               <div className="mt-8 animate-in fade-in slide-in-from-bottom-4 duration-500 delay-400">
                 <Button asChild size="lg" className="text-lg py-7 px-10">
@@ -46,7 +46,7 @@ export default function LandingPage() {
                   </div>
                 </div>
                 <h3 className="text-xl font-bold">1. Descubre</h3>
-                <p className="mt-2 text-muted-foreground">Explora nuestra selección de modelos de IA y encuentra a tus favoritas.</p>
+                <p className="mt-2 text-muted-foreground">Explora nuestra selección de modelos y encuentra a tus favoritas.</p>
               </Card>
               <Card className="text-center p-8 bg-card/50">
                  <div className="flex justify-center mb-4">
@@ -91,7 +91,7 @@ export default function LandingPage() {
                   <CheckCircle className="h-5 w-5 mt-1 text-primary" />
                   <div>
                     <h4 className="font-semibold">Interacción Directa</h4>
-                    <p className="text-sm text-muted-foreground">Recibe mensajes personalizados de los modelos de IA cada vez que ganas un premio.</p>
+                    <p className="text-sm text-muted-foreground">Recibe mensajes personalizados de los modelos cada vez que ganas un premio.</p>
                   </div>
                 </li>
                  <li className="flex items-start gap-3">
@@ -152,7 +152,7 @@ export default function LandingPage() {
                                     </div>
                                 </div>
                             </div>
-                            <blockquote className="italic text-muted-foreground">"Finalmente una forma de sentirme más cerca de mis modelos de IA favoritas. Los mensajes personalizados después de ganar son el mejor toque."</blockquote>
+                            <blockquote className="italic text-muted-foreground">"Finalmente una forma de sentirme más cerca de mis modelos favoritas. Los mensajes personalizados después de ganar son el mejor toque."</blockquote>
                         </CardContent>
                     </Card>
                     <Card className="p-6">
@@ -198,24 +198,4 @@ export default function LandingPage() {
       </main>
     </div>
   );
-}
-
-function CheckCircle(props: React.SVGProps<SVGSVGElement>) {
-    return (
-        <svg
-        {...props}
-        xmlns="http://www.w3.org/2000/svg"
-        width="24"
-        height="24"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        >
-        <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
-        <polyline points="22 4 12 14.01 9 11.01" />
-        </svg>
-    );
 }
